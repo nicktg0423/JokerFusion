@@ -14,13 +14,8 @@ local VIEW_UPDATE = { ['Joker Stencil'] = true, ['Swashbuckler'] = true, ['Bluep
 
 local function log(msg) sendInfoMessage(msg, 'JokerFusion') end
 
-local function crafting_on()
-    local m = SMODS.Mods and SMODS.Mods.JokerCrafting
-    return m and m.can_load and not m.disabled and true or false
-end
-
 local function active()
-    return cfg.enabled and not crafting_on()
+    return cfg.enabled
 end
 
 local function rarity_of(card)
@@ -1152,9 +1147,7 @@ function Game:start_run(args)
     G.load_ntgjf_area = nil
     if args and args.savetext then relink() end
     hook_scorepreview()
-    log(('Run start: v%s enabled=%s crafting_on=%s fusions=%d'):format(
-        tostring(MOD.version), tostring(cfg.enabled), tostring(crafting_on()), JF.count))
-    if crafting_on() then log('JokerCrafting is enabled, so fusing is off. Disable JokerCrafting to fuse.') end
+    log(('Run start: v%s enabled=%s fusions=%d'):format(tostring(MOD.version), tostring(cfg.enabled), JF.count))
     return r
 end
 
@@ -1170,7 +1163,6 @@ MOD.config_tab = function()
         nodes = {
             toggle('Enable Joker Fusion', 'enabled'),
             text_row('Pull a Joker down off the row and drop it on another of the same rarity to fuse them.', 0.3),
-            text_row('Turn off JokerCrafting: both use the same gesture.', 0.3),
         },
     }
 end

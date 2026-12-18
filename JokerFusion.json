@@ -10,7 +10,7 @@
     "main_file": "JokerFusion.lua",
     "priority": 0,
     "badge_colour": "0047AB",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "dependencies": [
         "Steamodded (>=1.0.0~BETA-1620a)"
     ]

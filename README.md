@@ -45,15 +45,6 @@ Mods/
 
 Fused cards are saved with the run, so Continue keeps them. Don't remove the mod in the middle of a run: the second half of every fused card would be lost.
 
-## Compatibility
-
-- **JokerCrafting:** can't be used at the same time, since both mods use the same drag. If JokerCrafting is on, JokerFusion turns fusing off.
-- **ScorePreview:** the score preview counts both halves of a fused card.
-- **JokerDisplay:** shows only the first half's numbers on a fused card. The second half still works.
-- **Modded Jokers** can be fused. Jokers with an unusual card size (like Half Joker or Photograph) look squashed on a fused card.
-
-This is not the Fusion Jokers mod, which fuses set pairs of Jokers into new hand-drawn Jokers. Here any two Jokers of the same rarity can fuse, both effects stay as they are, and the art is made from the two Jokers.
-
 ## License
 
 MIT
