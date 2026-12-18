@@ -1,0 +1,17 @@
+{
+    "id": "JokerFusion",
+    "name": "JokerFusion",
+    "display_name": "Joker Fusion",
+    "author": [
+        "NickTG"
+    ],
+    "description": "Fuse two Jokers of the same rarity into one card that does both. Pull a Joker down off the row and drop it on another, then confirm. A fused Joker can't be fused again.",
+    "prefix": "ntgjf",
+    "main_file": "JokerFusion.lua",
+    "priority": 0,
+    "badge_colour": "0047AB",
+    "version": "0.1.2",
+    "dependencies": [
+        "Steamodded (>=1.0.0~BETA-1620a)"
+    ]
+}
