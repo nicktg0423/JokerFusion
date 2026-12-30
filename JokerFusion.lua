@@ -10,6 +10,7 @@ local COBALT = HEX('0047AB')
 local LIFT = 0.55
 local RARITY_NAME = { [1] = 'Common', [2] = 'Uncommon', [3] = 'Rare', [4] = 'Legendary' }
 local RARITY_NUM = { Common = 1, Uncommon = 2, Rare = 3, Legendary = 4 }
+local DUO_NAMES = { ['j_photograph+j_hanging_chad'] = 'PhotoChad' }
 local VIEW_UPDATE = { ['Joker Stencil'] = true, ['Swashbuckler'] = true, ['Blueprint'] = true, ['Brainstorm'] = true }
 
 local function log(msg) sendInfoMessage(msg, 'JokerFusion') end
@@ -40,6 +41,29 @@ local function joker_name(card)
     local ok, name = pcall(localize, { type = 'name_text', set = c.set, key = c.key })
     if ok and type(name) == 'string' and name ~= 'ERROR' then return name end
     return card.ability.name or c.key
+end
+
+local function duo_name(a, b)
+    local ka, kb = a.config.center.key, b.config.center.key
+    return DUO_NAMES[ka .. '+' .. kb] or DUO_NAMES[kb .. '+' .. ka]
+end
+
+local function fused_name(a, b)
+    return duo_name(a, b) or (joker_name(a) .. ' + ' .. joker_name(b))
+end
+
+local function name_text(text)
+    return { n = G.UIT.O, config = { object = DynaText({
+        string = { text }, colours = { G.C.UI.TEXT_LIGHT }, bump = true, silent = true, pop_in = 0, pop_in_rate = 4,
+        maxw = 5, shadow = true, y_offset = -0.6, spacing = math.max(0, 0.32 * (17 - #text)), scale = 0.55 - 0.004 * #text,
+    }) } }
+end
+
+local function drop_name_text(nodes)
+    for _, n in ipairs(nodes) do
+        if n.config and n.config.object and n.config.object.remove then n.config.object:remove() end
+        if n.nodes then drop_name_text(n.nodes) end
+    end
 end
 
 local function is_eternal(card)
@@ -609,9 +633,16 @@ function Card:generate_UIBox_ability_table(vars_only, ...)
     if type(t.name) == 'table' and type(t2.name) == 'table' and t.name[1] and t2.name[1]
         and type(t.name[1].nodes) == 'table' and type(t2.name[1].nodes) == 'table' then
         local row = {}
-        for _, n in ipairs(t.name[1].nodes) do row[#row + 1] = n end
-        row[#row + 1] = { n = G.UIT.T, config = { text = ' + ', scale = 0.5, colour = LIGHT, shadow = true } }
-        for _, n in ipairs(t2.name[1].nodes) do row[#row + 1] = n end
+        local duo = duo_name(self, p)
+        if duo then
+            drop_name_text(t.name)
+            drop_name_text(t2.name)
+            row[1] = name_text(duo)
+        else
+            for _, n in ipairs(t.name[1].nodes) do row[#row + 1] = n end
+            row[#row + 1] = { n = G.UIT.T, config = { text = ' + ', scale = 0.5, colour = LIGHT, shadow = true } }
+            for _, n in ipairs(t2.name[1].nodes) do row[#row + 1] = n end
+        end
         t.name = { { n = G.UIT.R, config = { align = 'm' }, nodes = row } }
     end
     if type(t.main) == 'table' and type(t2.main) == 'table' then
@@ -906,7 +937,7 @@ local function prompt_definition()
     P.preview = preview
     local info = {}
     info[#info + 1] = { n = G.UIT.R, config = { align = 'cm', padding = 0.02 }, nodes = {
-        { n = G.UIT.T, config = { text = joker_name(P.h) .. ' + ' .. joker_name(P.p), scale = 0.5, colour = LIGHT, shadow = true } },
+        { n = G.UIT.T, config = { text = fused_name(P.h, P.p), scale = 0.5, colour = LIGHT, shadow = true } },
     } }
     info[#info + 1] = text_row('Both Jokers keep working, in one slot', 0.34)
     if P.editions then

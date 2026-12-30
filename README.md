@@ -10,7 +10,7 @@ Fuse two Balatro Jokers of the same rarity into one card that does both. The fus
 | What can fuse | Two Jokers of the **same rarity**: Common with Common, Rare with Rare, Legendary with Legendary. |
 | Limits | Two Jokers per card. A fused card can't be fused again. Eternal Jokers can't be fused. |
 | When | In the shop, at blind select, between hands, and inside an open pack. Fusing is free. |
-| The fused card | Named "Joker + Joker". Its hover shows both effects. The art is the two Jokers split diagonally with a light-blue seam. |
+| The fused card | Named "Joker + Joker". Photograph and Hanging Chad make **PhotoChad**. Its hover shows both effects. The art is the two Jokers split diagonally with a light-blue seam. |
 
 A label above the Joker you're dragging tells you what a drop would do before you let go: Fuse, Different rarity, Already fused, or Eternal. A normal sideways drag still just reorders your Jokers. Buying a Joker never fuses it on its own.
 
